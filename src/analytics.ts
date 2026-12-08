@@ -1,0 +1,59 @@
+type Props = Record<string, unknown>;
+
+type YmFn = ((counterId: number, action: string, ...args: unknown[]) => void) & {
+  a?: unknown[][];
+  l?: number;
+};
+
+declare global {
+  interface Window {
+    ym?: YmFn;
+    umami?: { track: (event: string, props?: Props) => void };
+  }
+}
+
+// Номер приходит из переменной окружения: в шаблоне он намеренно пустой,
+// иначе первый же продукт начнёт писать визиты в чужой счётчик.
+const YM_ID = Number(import.meta.env.VITE_YM_ID ?? 0);
+
+function ymQueue(): YmFn {
+  if (window.ym) return window.ym;
+
+  const queued = function (...args: unknown[]) {
+    (queued.a ??= []).push(args);
+  } as YmFn;
+  queued.a = [];
+  window.ym = queued;
+  return queued;
+}
+
+function initMetrika(counterId: number): void {
+  const ym = ymQueue();
+  ym.l = Date.now();
+  ym(counterId, 'init', {
+    clickmap: true,
+    trackLinks: true,
+    accurateTrackBounce: true,
+    webvisor: true,
+  });
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://mc.yandex.ru/metrika/tag.js';
+  document.head.append(script);
+}
+
+export function track(event: string, props?: Props): void {
+  if (Number.isFinite(YM_ID) && YM_ID > 0) {
+    window.ym?.(YM_ID, 'reachGoal', event, props);
+  }
+  window.umami?.track(event, props);
+
+  if (import.meta.env.DEV) {
+    console.debug('[track]', event, props ?? {});
+  }
+}
+
+if (Number.isFinite(YM_ID) && YM_ID > 0) {
+  initMetrika(YM_ID);
+}

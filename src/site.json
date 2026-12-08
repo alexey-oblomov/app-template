@@ -1,0 +1,7 @@
+{
+  "name": "Название продукта",
+  "url": "https://example.ru",
+  "locale": "ru_RU",
+  "description": "Одно предложение о том, что делает продукт и для кого.",
+  "routes": [{ "path": "/", "priority": 1, "changefreq": "weekly" }]
+}
