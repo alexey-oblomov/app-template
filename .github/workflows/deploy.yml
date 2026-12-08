@@ -18,8 +18,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # '/' — сайт на своём домене, '/<repo>/' — проектный сайт GitHub Pages
-      VITE_BASE: ${{ vars.BASE_PATH || '/' }}
+      # По умолчанию — путь проектного сайта '/<repo>/', чтобы демо работало без настройки.
+      # Для сайта на своём домене задать переменную репозитория BASE_PATH='/'.
+      VITE_BASE: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
       VITE_YM_ID: ${{ vars.YM_ID }}
       VITE_SITE_URL: ${{ vars.SITE_URL }}
     steps:
