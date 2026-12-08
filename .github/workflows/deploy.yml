@@ -38,6 +38,10 @@ jobs:
         if: vars.CUSTOM_DOMAIN != ''
         run: printf '%s\n' "${{ vars.CUSTOM_DOMAIN }}" > dist/CNAME
       - uses: actions/configure-pages@v5
+        with:
+          # Включает Pages автоматически: новый проект из шаблона не требует
+          # ручного Settings → Pages → Source перед первым деплоем.
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
