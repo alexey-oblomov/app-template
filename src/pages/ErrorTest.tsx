@@ -22,8 +22,13 @@ export function ErrorTest() {
           служебная, в sitemap не попадает и закрыта от индексации.
         </p>
 
+        <p className="mb-2 text-sm text-slate-400">
+          Мониторинг: {enabled ? 'включён (Sentry)' : 'без Sentry — не задана переменная VITE_SENTRY_DSN'}
+        </p>
+
         <p className="mb-6 text-sm text-slate-400">
-          Мониторинг: {enabled ? 'включён' : 'выключен — не задана переменная VITE_SENTRY_DSN'}
+          Ошибка в любом случае уходит в Метрику событием <code>js_error</code>: для подсчёта нужна
+          цель с идентификатором <code>js_error</code> в настройках счётчика.
         </p>
 
         <Button
