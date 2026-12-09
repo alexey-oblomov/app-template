@@ -60,6 +60,7 @@ npm run dev
 | `VITE_SITE_URL` | переопределяет `url` из `site.json` (удобно для превью) |
 | `VITE_YM_ID` | номер счётчика Метрики; пусто — счётчик не подключается |
 | `VITE_SENTRY_DSN` | DSN проекта Sentry; пусто — мониторинг выключен и SDK не грузится |
+| `VITE_UMAMI_ID` | идентификатор сайта Umami; пусто — Umami не подключается |
 
 В CI они приходят из переменных репозитория: **Settings → Secrets and variables → Actions → Variables**.
 
