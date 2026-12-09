@@ -6,7 +6,7 @@ export function NotFound() {
     <>
       <Seo title="Страница не найдена — 404" noindex />
       <Layout>
-        <p className="mb-3 text-xs uppercase tracking-[0.14em] text-slate-500">404</p>
+        <p className="mb-3 text-xs uppercase tracking-[0.14em] text-slate-400">404</p>
         <h1 className="mb-4 text-4xl font-semibold leading-tight">Такой страницы нет</h1>
         <p className="mb-8 text-lg text-slate-400">
           Адрес мог измениться или в ссылке опечатка.

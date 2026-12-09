@@ -32,7 +32,7 @@ export function Layout({ children }: LayoutProps) {
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-12">{children}</main>
 
       <footer className="border-t border-slate-800">
-        <div className="mx-auto w-full max-w-3xl px-5 py-6 text-sm text-slate-500">
+        <div className="mx-auto w-full max-w-3xl px-5 py-6 text-sm text-slate-400">
           <p>© {new Date().getFullYear()} {site.name}</p>
         </div>
       </footer>

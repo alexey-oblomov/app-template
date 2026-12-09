@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isKnownPath, normalizePath } from './path';
+import { isKnownPath, normalizePath, stripBase } from './path';
 
 describe('normalizePath', () => {
   it('корень остаётся корнем', () => {
@@ -16,6 +16,32 @@ describe('normalizePath', () => {
 
   it('убирает несколько хвостовых слэшей', () => {
     expect(normalizePath('/oferta//')).toBe('/oferta');
+  });
+});
+
+describe('stripBase', () => {
+  it('без базового пути ничего не меняет', () => {
+    expect(stripBase('/', '/')).toBe('/');
+    expect(stripBase('/oferta/', '/')).toBe('/oferta/');
+    expect(stripBase('/oferta/', '')).toBe('/oferta/');
+  });
+
+  it('корень проектного сайта превращает в слэш', () => {
+    expect(stripBase('/test-tips/', '/test-tips/')).toBe('/');
+    expect(stripBase('/test-tips', '/test-tips/')).toBe('/');
+  });
+
+  it('срезает префикс у вложенного пути', () => {
+    expect(stripBase('/test-tips/oferta/', '/test-tips/')).toBe('/oferta/');
+  });
+
+  it('не трогает путь, который только похож на префикс', () => {
+    expect(stripBase('/test-tips-other/', '/test-tips/')).toBe('/test-tips-other/');
+  });
+
+  it('работает с базой без хвостового слэша', () => {
+    expect(stripBase('/repo/', '/repo')).toBe('/');
+    expect(stripBase('/repo/x', '/repo')).toBe('/x');
   });
 });
 
@@ -41,5 +67,9 @@ describe('isKnownPath', () => {
 
   it('сравнивает с учётом регистра', () => {
     expect(isKnownPath('/OFERTA', routes)).toBe(false);
+  });
+
+  it('после stripBase корень проектного сайта считается известным', () => {
+    expect(isKnownPath(stripBase('/test-tips/', '/test-tips/'), routes)).toBe(true);
   });
 });

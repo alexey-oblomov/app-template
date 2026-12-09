@@ -16,7 +16,7 @@ export function Home() {
       <Seo title={`${site.name} — заменить на заголовок страницы`} />
       <Layout>
         <section>
-          <p className="mb-3 text-xs uppercase tracking-[0.14em] text-slate-500">{site.url}</p>
+          <p className="mb-3 text-xs uppercase tracking-[0.14em] text-slate-400">{site.url}</p>
 
           <h1 className="mb-4 text-4xl font-semibold leading-tight sm:text-5xl">
             Заголовок-обещание: что человек получит
