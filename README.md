@@ -60,7 +60,7 @@ npm run dev
 ## Деплой
 
 1. Создай репозиторий и запушь `main`.
-2. **Settings → Pages → Source: GitHub Actions**.
+2. **Settings → Pages → Source: GitHub Actions**. Это единственный обязательный ручной клик: включить Pages из workflow нельзя — `enablement: true` у `configure-pages` требует admin-прав, которых у `GITHUB_TOKEN` нет (ошибка `Resource not accessible by integration`).
 3. При необходимости добавь переменные репозитория:
 
 | Переменная | Пример | Когда нужна |
