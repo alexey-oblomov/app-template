@@ -72,6 +72,17 @@ describe('copyIndexToRoutes', () => {
     });
   });
 
+  it('принимает маршруты строкой, как в internalRoutes', async () => {
+    await withTempDir(async (dir) => {
+      await writeFile(path.join(dir, 'index.html'), '<html>app</html>', 'utf8');
+
+      const created = await copyIndexToRoutes(dir, ['/', '/error-test/']);
+
+      expect(created).toEqual(['/error-test/']);
+      expect(await exists(path.join(dir, 'error-test', 'index.html'))).toBe(true);
+    });
+  });
+
   it('переживает пустой список и маршруты без пути', async () => {
     await withTempDir(async (dir) => {
       await writeFile(path.join(dir, 'index.html'), '<html>app</html>', 'utf8');

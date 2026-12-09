@@ -7,5 +7,6 @@
     { "path": "/", "priority": 1, "changefreq": "weekly" },
     { "path": "/oferta/", "priority": 0.3, "changefreq": "yearly" },
     { "path": "/privacy/", "priority": 0.3, "changefreq": "yearly" }
-  ]
+  ],
+  "internalRoutes": ["/error-test/"]
 }

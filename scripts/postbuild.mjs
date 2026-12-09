@@ -34,7 +34,9 @@ export async function copyIndexToRoutes(distDir, routes = []) {
   const created = [];
 
   for (const route of routes) {
-    const clean = String(route?.path ?? '')
+    // Маршрут может прийти строкой или объектом из site.json — принимаем оба вида.
+    const raw = typeof route === 'string' ? route : String(route?.path ?? '');
+    const clean = raw
       .replace(/^\/+/, '')
       .replace(/\/+$/, '');
 
@@ -54,7 +56,11 @@ async function main() {
   const dist = path.join(root, 'dist');
   const site = JSON.parse(await readFile(path.join(root, 'src', 'site.json'), 'utf8'));
 
-  const created = await copyIndexToRoutes(dist, site.routes);
+  // Внутренние маршруты собираются как страницы, но в sitemap не попадают.
+  const created = await copyIndexToRoutes(dist, [
+    ...(site.routes ?? []),
+    ...(site.internalRoutes ?? []),
+  ]);
   await copyIndexToNotFound(dist);
 
   console.log(`404.html собран; каталогов под маршруты: ${created.length}`);
