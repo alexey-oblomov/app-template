@@ -23,6 +23,7 @@ jobs:
       VITE_BASE: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
       VITE_YM_ID: ${{ vars.YM_ID }}
       VITE_SITE_URL: ${{ vars.SITE_URL }}
+      VITE_SENTRY_DSN: ${{ vars.SENTRY_DSN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
