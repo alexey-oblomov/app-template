@@ -65,7 +65,7 @@ describe('ErrorTest', () => {
   it('сообщает, что мониторинг выключен без DSN', () => {
     render(<ErrorTest />);
 
-    expect(screen.getByText(/Мониторинг: выключен/)).toBeInTheDocument();
+    expect(screen.getByText(/Мониторинг: без Sentry/)).toBeInTheDocument();
   });
 
   it('закрыта от индексации', () => {
