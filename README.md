@@ -12,6 +12,7 @@
 | Тесты | Vitest + Testing Library, окружение jsdom |
 | Качество | ESLint (flat config) + Prettier, `typecheck` отдельным скриптом |
 | SEO | компонент `Seo` (title, description, canonical, robots, OG), генерация `sitemap.xml` и `robots.txt` |
+| UI-конвенции | фавиконка в `public/`; `cursor: pointer` для ссылок, кнопок, select, summary и других интерактивных элементов; disabled — `not-allowed`; тест `src/ui-conventions.test.ts` |
 | 404 | `404.html` собирается копией `index.html`, Pages сам отдаёт код 404 |
 | Деплой | GitHub Actions → Pages, `base` и домен через переменные |
 
