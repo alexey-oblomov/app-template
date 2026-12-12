@@ -8,6 +8,7 @@
 | Слой | Решение |
 |---|---|
 | Сборка | Vite 6 + TypeScript |
+| Пакеты | pnpm 11, только `pnpm-lock.yaml`; `package-lock.json` не коммитим |
 | UI | React 19 + Tailwind CSS 4 (через `@tailwindcss/vite`, без `tailwind.config.js`) |
 | Тесты | Vitest + Testing Library, окружение jsdom |
 | Качество | ESLint (flat config) + Prettier, `typecheck` отдельным скриптом |
@@ -35,11 +36,11 @@ scripts/          генерация sitemap и копия 404, с тестам�
 ```powershell
 git clone <адрес проекта>
 cd <проект>
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
-Новый продукт из шаблона: кнопка **Use this template** → имя репозитория → `npm install` → `npm run dev`.
+Новый продукт из шаблона: кнопка **Use this template** → имя репозитория → `pnpm install` → `pnpm run dev`.
 
 ## Настройка под продукт — три файла
 
@@ -108,10 +109,10 @@ npm run dev
 ## Проверки
 
 ```powershell
-npm run typecheck   # tsc --noEmit
-npm run lint        # eslint
-npm test            # vitest run
-npm run build       # typecheck + sitemap + vite build + 404
+pnpm run typecheck   # tsc --noEmit
+pnpm run lint        # eslint
+pnpm test            # vitest run
+pnpm run build       # typecheck + sitemap + vite build + 404
 ```
 
 CI гоняет то же самое и не публикует сайт, если хоть одна проверка красная.
